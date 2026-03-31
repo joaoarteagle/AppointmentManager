@@ -1,6 +1,7 @@
 package com.project.manager.domain.entities;
 import com.project.manager.domain.enums.AppointmentStatus;
 import lombok.Data;
+
 import java.time.LocalDateTime;
 
 
@@ -20,5 +21,10 @@ public class Appointment {
         this.status = AppointmentStatus.CANCELADO;
     }
 
-    public void complete()
+    public void complete(){
+        if(this.status != AppointmentStatus.AGENDADO){
+            throw new IllegalStateException("Only scheduled appointment can be completed");
+        }
+        this.status = AppointmentStatus.CONCLUIDO;
+    }
 }

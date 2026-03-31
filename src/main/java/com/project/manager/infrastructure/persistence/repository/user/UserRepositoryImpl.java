@@ -2,7 +2,7 @@ package com.project.manager.infrastructure.persistence.repository.user;
 
 import com.project.manager.domain.entities.User;
 import com.project.manager.domain.repositories.UserRepository;
-import com.project.manager.application.mapper.UserMapper;
+import com.project.manager.infrastructure.persistence.mapper.UserMapper;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;

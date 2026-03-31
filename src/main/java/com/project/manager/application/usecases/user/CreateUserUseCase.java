@@ -1,10 +1,10 @@
 package com.project.manager.application.usecases.user;
-import com.project.manager.application.dto.CreateUserRequestDTO;
-import com.project.manager.application.dto.UserResponseDTO;
+import com.project.manager.application.dto.user.CreateUserRequestDTO;
+import com.project.manager.application.dto.user.UserResponseDTO;
 import com.project.manager.application.services.PasswordService;
 import com.project.manager.domain.entities.User;
 import com.project.manager.domain.repositories.UserRepository;
-import com.project.manager.application.mapper.UserMapper;
+import com.project.manager.infrastructure.persistence.mapper.UserMapper;
 import com.project.manager.presentation.exceptions.BusinessException;
 
 

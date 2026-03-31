@@ -2,12 +2,14 @@ package com.project.manager.domain.repositories;
 
 import com.project.manager.domain.entities.Appointment;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
 public interface AppointmentRepository {
     Appointment save(Appointment appointment);
-    Optional<Appointment> findByUserEmail(String email);
-    Optional<Appointment> findByAppointmentId(Long id);
-    List<Appointment> listAllAppointments();
+    List<Appointment> findByUserId(Long userId);
+    Optional<Appointment> findById(Long id);
+    List<Appointment> findAll();
+    Boolean existsByDateTime(LocalDateTime dateTime);
 }

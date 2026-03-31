@@ -1,6 +1,6 @@
-package com.project.manager.application.mapper;
-import com.project.manager.application.dto.CreateUserRequestDTO;
-import com.project.manager.application.dto.UserResponseDTO;
+package com.project.manager.infrastructure.persistence.mapper;
+import com.project.manager.application.dto.user.CreateUserRequestDTO;
+import com.project.manager.application.dto.user.UserResponseDTO;
 import com.project.manager.domain.entities.User;
 import com.project.manager.infrastructure.persistence.entity.UserEntity;
 import org.mapstruct.Mapper;
