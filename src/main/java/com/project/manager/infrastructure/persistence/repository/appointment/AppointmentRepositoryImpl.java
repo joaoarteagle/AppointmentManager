@@ -4,7 +4,6 @@ import com.project.manager.infrastructure.persistence.mapper.AppointmentMapper;
 import com.project.manager.domain.entities.Appointment;
 import com.project.manager.domain.repositories.AppointmentRepository;
 import com.project.manager.infrastructure.persistence.entity.AppointmentEntity;
-
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -50,6 +49,15 @@ public class AppointmentRepositoryImpl implements AppointmentRepository {
     }
     @Override
     public Boolean existsByDateTime(LocalDateTime dateTime) {
-        return jpaRepository.existByDateTime(dateTime);
+        return jpaRepository.existsByDateTime(dateTime);
+    }
+
+    @Override
+    public List<Appointment> findByDateTimeBetween(LocalDateTime start, LocalDateTime end) {
+
+        return jpaRepository.findByDateTimeBetween(start, end)
+                .stream()
+                .map(mapper::toDomain)
+                .toList();
     }
 }

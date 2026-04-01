@@ -1,11 +1,15 @@
 package com.project.manager.domain.entities;
 import com.project.manager.domain.enums.AppointmentStatus;
-import lombok.Data;
+import com.project.manager.presentation.exceptions.DomainException;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
-
-@Data
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
 public class Appointment {
     private Long id;
     private Long userId;
@@ -14,8 +18,12 @@ public class Appointment {
 
 
     public void cancel(){
+
         if(this.status == AppointmentStatus.CANCELADO){
-            throw new IllegalStateException("Appointment already canceled");
+            throw new DomainException("Appointment already canceled");
+        }
+        if(this.status != AppointmentStatus.AGENDADO){
+            throw new DomainException("Only scheduled appointment can be canceled");
         }
 
         this.status = AppointmentStatus.CANCELADO;
