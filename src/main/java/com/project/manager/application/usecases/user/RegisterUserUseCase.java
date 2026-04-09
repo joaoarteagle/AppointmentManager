@@ -8,13 +8,13 @@ import com.project.manager.infrastructure.persistence.mapper.UserMapper;
 import com.project.manager.presentation.exceptions.BusinessException;
 
 
-public class CreateUserUseCase {
+public class RegisterUserUseCase {
 
     private final UserRepository repository;
     private final PasswordService passwordService;
     private final UserMapper mapper;
 
-    public CreateUserUseCase(UserRepository repository, PasswordService passwordService, UserMapper mapper){
+    public RegisterUserUseCase(UserRepository repository, PasswordService passwordService, UserMapper mapper){
         this.repository = repository;
         this.passwordService = passwordService;
         this.mapper = mapper;
