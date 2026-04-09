@@ -1,12 +1,10 @@
 package com.project.manager.application.usecases.appointment;
 import com.project.manager.application.dto.appointment.AppointmentResponseDTO;
-import com.project.manager.domain.entities.Appointment;
 import com.project.manager.domain.repositories.AppointmentRepository;
 import com.project.manager.infrastructure.persistence.mapper.AppointmentMapper;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.Comparator;
 import java.util.List;
 
 public class GetWeeklyAppointmentsUseCase {
